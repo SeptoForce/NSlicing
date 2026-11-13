@@ -1,0 +1,10 @@
+{
+  "name": "com.septoforce.nslicing",
+  "version": "0.1.0",
+  "displayName": "N-Slicing for uGUI",
+  "description": "Resizable uGUI sprites with arbitrary fixed, stretched, and tiled bands and a visual slice editor.",
+  "unity": "6000.0",
+  "dependencies": { "com.unity.ugui": "2.0.0" },
+  "author": { "name": "Franko" },
+  "keywords": ["ui", "ugui", "sprite", "slicing", "tiling"]
+}

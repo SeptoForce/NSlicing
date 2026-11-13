@@ -1,0 +1,7 @@
+{
+  "name": "Franko.NSlicing.Editor",
+  "rootNamespace": "Franko.NSlicing.Editor",
+  "references": ["Franko.NSlicing", "UnityEngine.UI"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Franko.NSlicing",
+  "rootNamespace": "Franko.NSlicing",
+  "references": ["UnityEngine.UI"],
+  "autoReferenced": true
+}

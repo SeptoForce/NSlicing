@@ -1,0 +1,28 @@
+.ns-root { flex-grow: 1; padding: 8px; }
+.ns-toolbar { flex-direction: row; margin-bottom: 8px; align-items: center; }
+.ns-toolbar > ObjectField { flex-grow: 1; }
+.ns-assets { margin-bottom: 8px; }
+.ns-column { color: rgb(77, 217, 255); }
+.ns-row { color: rgb(255, 140, 204); }
+.ns-workspace { flex-direction: row; flex-grow: 1; }
+.ns-views { flex-grow: 1; margin-right: 12px; }
+.ns-canvas { flex-grow: 1; min-height: 180px; background-color: rgb(35, 38, 43); margin-top: 4px; margin-bottom: 8px; overflow: hidden; }
+.ns-sidebar { width: 290px; flex-shrink: 0; }
+.ns-heading { -unity-font-style: bold; margin-top: 10px; margin-bottom: 6px; }
+.ns-help { white-space: normal; margin-top: 6px; margin-bottom: 8px; }
+.ns-inspector { padding: 4px; }
+.ns-status { white-space: normal; margin-top: 6px; }
+.ns-actions { flex-direction: row; margin-top: 4px; margin-bottom: 6px; }
+.ns-actions > Button { flex-grow: 1; }
+.ns-size { flex-direction: row; }
+.ns-size > IntegerField { flex-grow: 1; flex-basis: 0; }
+.ns-border-pair { flex-direction: row; }
+.ns-border-pair > .ns-cut-field { flex-grow: 1; flex-basis: 0; }
+.ns-cut-field > .unity-base-field__label { min-width: 55px; width: 55px; }
+.ns-cut-list { flex-shrink: 0; height: 96px; }
+.ns-cut-list-1 { height: 24px; }
+.ns-cut-list-2 { height: 48px; }
+.ns-cut-list-3 { height: 72px; }
+.ns-cut-row { flex-direction: row; align-items: center; height: 24px; }
+.ns-cut-row > Label { width: 40px; flex-shrink: 0; }
+.ns-cut-row > .ns-cut-field { flex-grow: 1; flex-basis: 0; }
