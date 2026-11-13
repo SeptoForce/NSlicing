@@ -89,7 +89,7 @@ NSliceMeshBuilder is also usable directly with a reusable VertexHelper. It expos
 
 This repository is a Unity Package Manager package. In Unity, open Package Manager, choose **Install package from disk**, and select this repository's `package.json`. Keep all `.meta` files and assembly names intact.
 
-For local development, keep this checkout beside P26 at `../NSlicing`. P26 references it as `file:../../NSlicing`, relative to its `Packages` folder. Edit the package in this repository so every linked project uses the same source. Move both sibling folders together, or reinstall the package from its new location if the checkout moves.
+For local development, keep this checkout beside P26 at `../NSlicing`. P26 links `Packages/com.septoforce.nslicing` to `../../NSlicing` with a relative directory symlink. Unity continues to see it as an embedded package; its manifest and lockfile do not need changes. Edit the package in this repository so every linked project uses the same source. Move both sibling folders together, or reinstall the package from its new location if the checkout moves.
 
 Once the repository is hosted, other projects can install it through Package Manager's Git URL option and pin a release tag. No remote repository has been configured.
 

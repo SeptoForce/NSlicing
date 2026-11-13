@@ -1,0 +1,40 @@
+{
+  "host": "Apple M2 Pro",
+  "unity": "6000.6.5f1 Editor",
+  "passed": 26,
+  "failed": 0,
+  "suite_seconds": 0.727598,
+  "source_pixels": [
+    100,
+    100
+  ],
+  "destination_units": [
+    537,
+    281
+  ],
+  "pixels_per_unit": 1,
+  "warmup_builds": 32,
+  "cases": [
+    {
+      "mode": "Stretch",
+      "quads": 25,
+      "vertices": 36,
+      "managed_bytes": 0,
+      "rebuilds": 1000,
+      "total_ms": 10.93,
+      "mean_ms": 0.01093,
+      "mean_microseconds": 10.93
+    },
+    {
+      "mode": "Tile",
+      "quads": 273,
+      "vertices": 960,
+      "managed_bytes": 0,
+      "rebuilds": 1000,
+      "total_ms": 182.541,
+      "mean_ms": 0.182541,
+      "mean_microseconds": 182.541
+    }
+  ],
+  "scope": "NSliceMeshBuilder.Build into VertexHelper; excludes Canvas rebuild, mesh upload, GPU drawing, and target-device profiling."
+}
