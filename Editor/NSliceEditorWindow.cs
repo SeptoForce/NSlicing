@@ -265,7 +265,7 @@ namespace SeptoForce.NSlicing.Editor
                 return;
             }
             var sprite = new ObjectField("Definition sprite") { objectType = typeof(Sprite), allowSceneObjects = false, value = definition.Sprite,
-                tooltip = "Changes the artwork used by this definition and all its consumers. Browse sprite only switches the editor selection." };
+                tooltip = "Changes the artwork used to author and preview this definition. Standard Images keep their own Source Image. Browse sprite only switches the editor selection." };
             sprite.RegisterValueChangedCallback(evt =>
             {
                 Edit("Change slice sprite", () => definition.SetSprite(evt.newValue as Sprite));

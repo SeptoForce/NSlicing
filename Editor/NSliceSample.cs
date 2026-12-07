@@ -95,15 +95,16 @@ namespace SeptoForce.NSlicing.Editor
 
         private static void AddImage(Transform parent, string name, NSliceDefinition data, Vector2 position, Vector2 size)
         {
-            var item = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(NSliceImage));
+            var item = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(NSliceModifier));
             item.transform.SetParent(parent, false);
             var rect = (RectTransform)item.transform;
             rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
             rect.anchoredPosition = position;
             rect.sizeDelta = size;
-            var image = item.GetComponent<NSliceImage>();
-            image.Definition = data;
+            var image = item.GetComponent<Image>();
+            image.sprite = data.Sprite;
             image.raycastTarget = false;
+            item.GetComponent<NSliceModifier>().Definition = data;
         }
     }
 }

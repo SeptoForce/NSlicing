@@ -24,12 +24,16 @@ namespace SeptoForce.NSlicing
 
         public void Build(VertexHelper mesh, NSliceDefinition data, Rect rect, float pixelsPerUnit, Color32 color,
             int quadLimit = DefaultQuadLimit)
+            => Build(mesh, data, data ? data.Sprite : null, rect, pixelsPerUnit, color, quadLimit);
+
+        public void Build(VertexHelper mesh, NSliceDefinition data, Sprite source, Rect rect, float pixelsPerUnit,
+            Color32 color, int quadLimit = DefaultQuadLimit)
         {
             mesh.Clear();
             QuadCount = VertexCount = 0;
             TileScale = 1;
             GridExceedsBudget = false;
-            if (!data || data.GetProblem() != null || !Finite(rect.x) || !Finite(rect.y) ||
+            if (!data || data.GetProblem(source) != null || !Finite(rect.x) || !Finite(rect.y) ||
                 !Finite(rect.width) || !Finite(rect.height) || rect.width <= 0 || rect.height <= 0 ||
                 !Finite(pixelsPerUnit) || pixelsPerUnit <= 0)
                 return;
@@ -37,7 +41,7 @@ namespace SeptoForce.NSlicing
             quadLimit = Mathf.Clamp(quadLimit, 1, AbsoluteQuadLimit);
             var x = data.Horizontal;
             var y = data.Vertical;
-            var size = data.Sprite.rect.size / pixelsPerUnit;
+            var size = source.rect.size / pixelsPerUnit;
             if ((long)x.Count * y.Count > quadLimit)
             {
                 GridExceedsBudget = true;
@@ -61,9 +65,9 @@ namespace SeptoForce.NSlicing
                 TileScale = high;
             }
 
-            var padding = DataUtility.GetPadding(data.Sprite);
-            var sourceSize = data.Sprite.rect.size;
-            var uv = DataUtility.GetOuterUV(data.Sprite);
+            var padding = DataUtility.GetPadding(source);
+            var sourceSize = source.rect.size;
+            var uv = DataUtility.GetOuterUV(source);
             BuildAxis(x, size.x, rect.width, rect.x, TileScale, padding.x / sourceSize.x,
                 1 - padding.z / sourceSize.x, xPoints, xEdges);
             BuildAxis(y, size.y, rect.height, rect.y, TileScale, padding.y / sourceSize.y,

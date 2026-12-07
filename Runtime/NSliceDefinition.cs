@@ -42,15 +42,17 @@ namespace SeptoForce.NSlicing
                 FromBorders(sprite.border.y, sprite.border.w, sprite.rect.height));
         }
 
-        public string GetProblem()
+        public string GetProblem() => GetProblem(sprite);
+
+        public string GetProblem(Sprite source)
         {
-            if (!sprite)
+            if (!source)
                 return "Assign a source sprite.";
             if (horizontal == null || vertical == null || !horizontal.IsValid() || !vertical.IsValid())
                 return "Slice ends must increase from 0 to 1 without overlapping or empty bands.";
             if ((long)horizontal.Count * vertical.Count > NSliceMeshBuilder.AbsoluteQuadLimit)
                 return "The grid exceeds 16000 cells. Remove some cuts.";
-            if (sprite.packed && (sprite.packingMode == SpritePackingMode.Tight || sprite.packingRotation != SpritePackingRotation.None))
+            if (source.packed && (source.packingMode == SpritePackingMode.Tight || source.packingRotation != SpritePackingRotation.None))
                 return "Disable Tight Packing and Allow Rotation on this sprite's atlas.";
             return null;
         }

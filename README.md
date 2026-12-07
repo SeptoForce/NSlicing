@@ -11,17 +11,19 @@ Resize complex UI artwork while preserving borders and internal ornaments. Any r
 5. Click a region to edit its column and row modes or split/merge bands. Cyan outlines the entire affected column; pink outlines the row; white outlines the selected cell. Rows count from the bottom. Matching text describes each axis's effect.
 6. Choose **Fixed**, **Stretch**, or **Tile** independently for its column and row. Columns control horizontal behavior, and rows control vertical behavior.
 7. Adjust the preview width and height. Drag their numeric labels, or the border/cut-position labels, to scrub values with continuous visual updates. Use **Save** to persist the definition. Undo and redo are supported.
-8. Add **UI > N-Slice Image** through Add Component to a Canvas child. Assign the definition and resize its RectTransform. Use the component as a Button's Target Graphic if needed.
+8. Keep the object's standard **Image**, then add **UI > N-Slicing** through Add Component. Image is added automatically if missing. Assign the definition to N-Slicing and set Image's **Source Image**, or click **Use definition sprite** in N-Slicing. Resize the existing RectTransform. Existing Button Target Graphic and script references continue to use the same Image.
+
+Image keeps its sprite, tint, material, raycast, and native-size settings. N-Slicing supplies the band geometry. Disable or remove N-Slicing to return to ordinary Image rendering. A missing or invalid definition leaves the ordinary Image mesh unchanged. Put N-Slicing above other mesh modifiers such as Shadow and Outline so those effects run after slicing.
 
 Double-click a definition to reopen the editor. Definitions can be shared by many images, and editing a definition updates its active consumers. Click **Duplicate** to save an independent variation with the same sprite, cuts, and modes. New and Duplicate choose unique asset paths to preserve existing assets. The variant dropdown displays full asset paths to distinguish similarly named definitions.
 
-**Browse sprite** changes the editor selection. **Definition sprite** changes the sprite used by the current definition and all its consumers. The variant list is cached between selections and cut edits, and refreshed when the browsed sprite or project assets change. Asset discovery never runs in the drawing callbacks. The picker, grid controls, and highlights are editor-only.
+**Browse sprite** changes the editor selection. **Definition sprite** changes the artwork used to author and preview the definition. Each standard Image keeps its own Source Image; N-Slicing applies the definition's normalized cuts to that Image's current sprite, including sprite-swap overrides. Use artwork with the same band arrangement when sharing a definition. The variant list is cached between selections and cut edits, and refreshed when the browsed sprite or project assets change. Asset discovery never runs in the drawing callbacks. The picker, grid controls, and highlights are editor-only.
 
 The border fields and cut lists edit the same boundaries and stay synchronized. On a 200-pixel-wide sprite, **Right = 20** places the last vertical line at **X = 180**. Border thickness describes the source region; that band's Fixed / Stretch / Tile mode still determines its resizing behavior. The lists virtualize their rows so large grids do not create one control per cut.
 
 All source-pixel controls use integers. Cut edits, line dragging, new grids, presets, splits, and imported borders snap to whole-pixel boundaries. Cuts preserve at least one source pixel on each side; splitting is disabled when no whole-pixel cut can fit. Opposite-edge values derive from the same rounded position so their sum matches the sprite dimension. Existing definitions are not rewritten when opened; pre-existing fractional cuts display rounded distances and snap when edited. Normalized asset coordinates, UVs, Canvas geometry, pixels-per-unit values, and scale multipliers remain floats.
 
-**Tools > N-Slicing > Create Sample** creates a new folder containing original test-pattern artwork, stretch/tile definitions, and a sample scene. It preserves the existing open scenes and does not enter Play Mode. Repeated runs create unique folders.
+**Tools > N-Slicing > Create Sample** creates a new folder containing original test-pattern artwork, stretch/tile definitions, and a sample scene using standard Images with N-Slicing modifiers. It preserves the existing open scenes and does not enter Play Mode. Repeated runs create unique folders.
 
 ## Slicing behavior
 
@@ -29,13 +31,13 @@ Behavior is defined per column and per row. This keeps neighboring regions conne
 
 Fixed bands keep their source-pixel size, adjusted by the sprite's pixels per unit, the Canvas reference pixels per unit, and the Image's pixels-per-unit multiplier. Flexible bands share the remaining space in proportion to their original lengths. Equal source lengths give equal flexible widths or heights.
 
-When the element is smaller than its fixed minimum, flexible bands collapse and fixed bands shrink together. If an entire axis is fixed, that axis scales as a whole to fit the RectTransform. Layout minimums report the sum of fixed bands; preferred dimensions report native sprite size. LayoutElement can override these as usual.
+When the element is smaller than its fixed minimum, flexible bands collapse and fixed bands shrink together. If an entire axis is fixed, that axis scales as a whole to fit the RectTransform. Layout minimums report the sum of fixed bands, including the Image's pixels-per-unit multiplier. Preferred dimensions use native sprite size and the Image's base pixels-per-unit scale, matching standard Image native sizing. LayoutElement can override these as usual.
 
 Tile size follows source-pixel size. The last repeat is clipped, rather than stretched to fit. Tiling works with Clamp textures and rectangular sprite atlases; it does not require a separate material or Repeat texture mode.
 
 ## Runtime and performance
 
-- One Image, CanvasRenderer, and generated mesh per element. Ordinary uGUI batching still depends on texture, material, masks, and hierarchy order.
+- One standard Image, one N-Slicing modifier, one CanvasRenderer, and one final mesh per element. Image generates its ordinary mesh before N-Slicing replaces that geometry. Ordinary uGUI batching still depends on texture, material, masks, and hierarchy order.
 - No Update loop, per-tile GameObjects, custom shader, or package-specific material.
 - Mesh rebuilds use uGUI's normal dirty events. Buffer growth allocates when capacity increases; repeated builds within warmed capacity reuse managed buffers.
 - Adjacent vertices share storage where position and UV agree. A regular 5×5 stretched grid uses 36 vertices and 50 triangles. Tile seams split UVs where necessary.
@@ -43,7 +45,7 @@ Tile size follows source-pixel size. The last repeat is clipped, rather than str
 - If tiling would exceed the budget, the builder increases tile size uniformly until it fits. The inspector and preview report this adjustment. Raise the budget or use larger source tiles if the adjustment is undesirable.
 - If the base grid itself exceeds an element's budget, the element generates no geometry and its inspector explains why. Increase Quad Limit or remove cuts.
 
-All 26 focused package tests passed in the Unity 6000.6.5f1 Editor on an Apple M2 Pro. Each benchmark used a 100×100 source, a 537×281 destination, 32 warmup builds, and 1000 measured calls to NSliceMeshBuilder.Build into a reusable VertexHelper:
+The original 26 focused mesh-builder tests passed in the Unity 6000.6.5f1 Editor on an Apple M2 Pro. These results predate the modifier component and do not validate its lifecycle or integration. Each benchmark used a 100×100 source, a 537×281 destination, 32 warmup builds, and 1000 measured calls to NSliceMeshBuilder.Build into a reusable VertexHelper:
 
 - 5×5 stretch: 25 quads, 36 vertices, 10.930 ms total, averaging **0.010930 ms per rebuild**, with **0 managed bytes allocated** across the measured loop.
 - 5×5 tile: 273 generated quads, 960 vertices, 182.541 ms total, averaging **0.182541 ms per rebuild**, with **0 managed bytes allocated** across the measured loop.
@@ -56,9 +58,11 @@ See [the verification record](Documentation~/verification.md) and [raw benchmark
 
 Runtime dependency: uGUI only. The package has its own runtime, Editor, and test assemblies, with no P26, Odin, DOTween, or UIEffect dependency. The authoring tools use UI Toolkit; the runtime component uses uGUI.
 
-The component inherits Image's material, tint, masking, RectMask2D, CanvasGroup, raycast target, and Selectable integration. Source sprite and slicing come from Definition. Image Type, Fill Amount, Preserve Aspect, Use Sprite Mesh, and Override Sprite do not control this component. Use a different definition for a different source sprite.
+N-Slicing requires a standard Image and keeps its material, tint, masking, RectMask2D, CanvasGroup, raycast target, and Selectable integration. The Image supplies its current sprite, including Override Sprite; the definition supplies normalized cuts and band modes. Image Type, Fill Amount, Preserve Aspect, and Use Sprite Mesh do not control the replacement geometry. Use Simple Image Type to avoid generating unused sliced or tiled geometry first.
 
-Sprite atlases must disable **Tight Packing** and **Allow Rotation**. Rectangular atlas trimming is accounted for. Regular unpacked sprites and sprite-sheet subrects work without enabling texture Read/Write. Alpha hit testing is available through Image.alphaHitTestMinimumThreshold and requires a readable source texture, as with ordinary Image. Without readable pixels the component accepts rectangular hits.
+Sprite atlases must disable **Tight Packing** and **Allow Rotation**. Rectangular atlas trimming is accounted for. Regular unpacked sprites and sprite-sheet subrects work without enabling texture Read/Write. Use rectangular raycasts with the modifier. Standard Image's alpha hit testing maps its original geometry, so a nonzero `alphaHitTestMinimumThreshold` makes N-Slicing leave ordinary Image rendering in place and display an inspector warning.
+
+Existing **N-Slice Image** components remain supported. They inherit Image and use the definition's sprite directly. Their existing alpha hit testing and sizing behavior is unchanged. Do not add N-Slicing to an N-Slice Image, because it already performs slicing. Existing scenes and prefabs are not automatically converted.
 
 This version covers uGUI only. It does not provide SpriteRenderer slicing, custom layout groups, per-cell materials, or detached region positioning.
 
@@ -81,13 +85,15 @@ var horizontal = new SliceAxis(
     new SliceBand(1, SliceMode.Fixed));
 
 definition.Configure(sprite, horizontal, horizontal);
-image.Definition = definition;
-image.QuadLimit = 4096;
+image.sprite = sprite;
+var slicing = image.gameObject.AddComponent<NSliceModifier>();
+slicing.Definition = definition;
+slicing.QuadLimit = 4096;
 ```
 
 Band ends are normalized source coordinates. They must strictly increase, and the last must equal 1. Axis instances are immutable. Configure and SetAxis validate input before replacing existing settings. Runtime changes affect every consumer of that definition; instantiate a definition first if only one image should change.
 
-NSliceMeshBuilder is also usable directly with a reusable VertexHelper. It exposes generated quad/vertex counts, effective tile scale, and whether the base grid exceeds the requested budget.
+NSliceMeshBuilder is also usable directly with a reusable VertexHelper. An overload accepts a separate source Sprite so the same definition can be applied to different artwork without modifying the shared asset. It exposes generated quad/vertex counts, effective tile scale, and whether the base grid exceeds the requested budget.
 
 ## Reuse in another project
 

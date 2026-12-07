@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Added N-Slicing as a modifier that requires a standard Image. Existing Image and Button references remain intact, and disabling the modifier restores ordinary Image rendering.
+- The modifier uses the Image's current sprite, including sprite-swap overrides, while sharing the definition's cuts and modes. Definition edits trigger mesh and layout rebuilds without polling.
+- Added modifier-specific inspector controls, layout minimums, and regression tests. The sample and quick start now use Image plus N-Slicing.
+- Existing N-Slice Image components remain supported without scene or prefab migration.
+
 ## 0.2.0
 
 - Renamed runtime, Editor, and test namespaces and assemblies to `SeptoForce.NSlicing` and updated the package author to SeptoForce. Update consuming C# imports and assembly references.

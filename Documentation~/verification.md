@@ -79,3 +79,13 @@ Version 0.2.0 uses SeptoForce as the package author and `SeptoForce.NSlicing` fo
 Static checks compared the renamed package and P26 files with byte-for-byte backups. All 23 package metadata files are unchanged, including renamed assembly-definition metadata. All 70 affected P26 files contain only the namespace/assembly replacement, preserving their 4688 script references. Package JSON and all three assembly definitions parse, assembly names match their filenames, and package/P26 assembly references use the new names. The former namespace remains only in migration attributes.
 
 No Unity Editor with Pipeline was connected during this rename. No compilation, asset-load verification, tests, Play Mode, or Hot Reload Recompile was run. The earlier test and performance results above predate this namespace change.
+
+## Standard Image modifier, 2026-12-07
+
+Version 0.3.0 adds `NSliceModifier`, a `BaseMeshEffect` requiring Image. It uses Image's active source sprite, including sprite-swap overrides, without changing Image's serialized settings. Missing or invalid configuration leaves the ordinary Image mesh in place. The existing N-Slice Image implementation and its GUID are unchanged.
+
+Compiler-only verification passed for the runtime, Editor, and test assemblies using Unity 6000.6.12f1's bundled Roslyn compiler and the existing P26 Unity/uGUI/NUnit reference assemblies. Compilation outputs were written to a temporary directory. No Unity Editor was launched, and no tests, Play Mode, or Hot Reload action was run. An existing `MeshWriteData.uvRegion` deprecation warning remains in the unchanged preview renderer. Source generators and Editor asset importing were not part of this check.
+
+Added focused regression tests for existing Image/Button references, automatic Image requirements, fixed-corner geometry, ordinary Image rebuild/disable behavior, source and override sprites, definition change subscriptions, layout overrides, and unsupported Image alpha hit testing. The user explicitly declined the test run, so these tests were compiled but not executed. Rendering and lifecycle behavior remain unverified in a running Unity Editor.
+
+Static checks confirmed unique metadata GUIDs, byte-identical pre-existing metadata, no Update polling, and no runtime writes to Image's sprite, override sprite, type, tint, material, or raycast settings. The sample and documentation now use standard Image plus N-Slicing. No existing P26 scenes or prefabs were migrated.
