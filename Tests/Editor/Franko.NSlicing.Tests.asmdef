@@ -1,8 +1,0 @@
-{
-  "name": "Franko.NSlicing.Tests",
-  "rootNamespace": "Franko.NSlicing.Tests",
-  "references": ["Franko.NSlicing", "Franko.NSlicing.Editor", "UnityEngine.UI"],
-  "includePlatforms": ["Editor"],
-  "optionalUnityReferences": ["TestAssemblies"],
-  "autoReferenced": false
-}

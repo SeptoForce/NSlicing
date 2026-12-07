@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
-namespace Franko.NSlicing.Editor
+namespace SeptoForce.NSlicing.Editor
 {
     [CustomEditor(typeof(NSliceDefinition))]
     internal sealed class NSliceDefinitionEditor : UnityEditor.Editor

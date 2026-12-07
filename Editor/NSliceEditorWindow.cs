@@ -6,9 +6,11 @@ using UnityEditor.Callbacks;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace Franko.NSlicing.Editor
+namespace SeptoForce.NSlicing.Editor
 {
+    [MovedFrom(true, sourceNamespace: "Franko.NSlicing.Editor", sourceAssembly: "Franko.NSlicing.Editor")]
     public sealed class NSliceEditorWindow : EditorWindow
     {
         internal const string StylePath = "Packages/com.septoforce.nslicing/Editor/NSliceEditor.uss";

@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
 
-namespace Franko.NSlicing.Editor
+namespace SeptoForce.NSlicing.Editor
 {
     internal sealed class NSliceCanvas : VisualElement
     {

@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
+
+- Renamed runtime, Editor, and test namespaces and assemblies to `SeptoForce.NSlicing` and updated the package author to SeptoForce. Update consuming C# imports and assembly references.
+- Preserved Unity asset GUIDs and added type migration metadata for existing assets.
 
 - Integer pixel fields and whole-pixel snapping for cut edits, grids, presets, splits, and border import, with source-pixel capacity limits.
 - Paired editable distances for every cut: Left / Right for X and Bottom / Top for Y, synchronized while scrubbing.

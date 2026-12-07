@@ -2,9 +2,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Sprites;
 using UnityEngine.UI;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace Franko.NSlicing
+namespace SeptoForce.NSlicing
 {
+    [MovedFrom(true, sourceNamespace: "Franko.NSlicing", sourceAssembly: "Franko.NSlicing")]
     public sealed class NSliceMeshBuilder
     {
         public const int AbsoluteQuadLimit = 16000;

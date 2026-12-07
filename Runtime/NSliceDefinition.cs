@@ -1,9 +1,11 @@
 using System;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace Franko.NSlicing
+namespace SeptoForce.NSlicing
 {
     [CreateAssetMenu(menuName = "UI/N-Slice Definition", fileName = "NSliceDefinition")]
+    [MovedFrom(true, sourceNamespace: "Franko.NSlicing", sourceAssembly: "Franko.NSlicing")]
     public sealed class NSliceDefinition : ScriptableObject
     {
         [SerializeField] private Sprite sprite;

@@ -1,6 +1,6 @@
 using System;
 using System.Reflection;
-using Franko.NSlicing.Editor;
+using SeptoForce.NSlicing.Editor;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.UIElements;
@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using Object = UnityEngine.Object;
 
-namespace Franko.NSlicing.Tests
+namespace SeptoForce.NSlicing.Tests
 {
     public sealed class NSliceEditorTests
     {

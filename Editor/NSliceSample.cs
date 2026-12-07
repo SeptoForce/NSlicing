@@ -4,9 +4,11 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace Franko.NSlicing.Editor
+namespace SeptoForce.NSlicing.Editor
 {
+    [MovedFrom(true, sourceNamespace: "Franko.NSlicing.Editor", sourceAssembly: "Franko.NSlicing.Editor")]
     public static class NSliceSample
     {
         [MenuItem("Tools/N-Slicing/Create Sample")]

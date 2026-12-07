@@ -1,0 +1,8 @@
+{
+  "name": "SeptoForce.NSlicing.Tests",
+  "rootNamespace": "SeptoForce.NSlicing.Tests",
+  "references": ["SeptoForce.NSlicing", "SeptoForce.NSlicing.Editor", "UnityEngine.UI"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

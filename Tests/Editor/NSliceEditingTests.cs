@@ -1,10 +1,10 @@
 using System;
-using Franko.NSlicing.Editor;
+using SeptoForce.NSlicing.Editor;
 using NUnit.Framework;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace Franko.NSlicing.Tests
+namespace SeptoForce.NSlicing.Tests
 {
     public sealed class NSliceEditingTests
     {

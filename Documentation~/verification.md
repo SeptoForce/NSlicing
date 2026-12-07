@@ -16,11 +16,11 @@ Unity generated the package's metadata. Package JSON and assembly definitions pa
 
 Coverage includes fixed corners and interior ornaments, collapse below minimum size, all-fixed axes, proportional flexible space, tile clipping, tile mesh limits, unequal axis counts, sprite subrect UVs, invalid input, immutable axes, definition notifications, inverse pointer mapping, and warm allocation measurements.
 
-Franko approved one package-only test run. That run discovered 26 cases, but all 26 failed in SetUp before any assertions ran. The root error was `SupportsTextureFormatNative can only be called from the main thread`; TearDown then encountered the uninitialized helper. This is a runner setup failure and provides no package correctness or performance verdict. Initial report: [test-results-initial-runner-failure.xml](test-results-initial-runner-failure.xml).
+SeptoForce approved one package-only test run. That run discovered 26 cases, but all 26 failed in SetUp before any assertions ran. The root error was `SupportsTextureFormatNative can only be called from the main thread`; TearDown then encountered the uninitialized helper. This is a runner setup failure and provides no package correctness or performance verdict. Initial report: [test-results-initial-runner-failure.xml](test-results-initial-runner-failure.xml).
 
 The installed NUnit 3.5 dispatcher creates a runner thread even with zero test workers. Verified this against installed API metadata and the [NUnit 3.5 dispatcher source](https://github.com/nunit/nunit/blob/3.5/src/NUnitFramework/framework/Internal/Execution/SimpleWorkItemDispatcher.cs). The prepared `.scratch/n-slicing/run-tests.cs` now creates the NUnit work item directly, initializes the dispatcher with that top-level item, and executes it on the current Editor thread. It restores NUnit context and thread culture afterward. This avoids Unity Test Runner's SaveModifiedSceneTask. The corrected runner passed a compile-only check with an early return, so no fixtures were executed in that check.
 
-Franko then explicitly approved the corrected run and focused package-only retries. The first corrected run passed **26/26 cases**, with zero failures, skips, or inconclusive cases, in **0.727598 seconds**. It executed 329146 assertions. No further test run was needed. Final report: [test-results.xml](test-results.xml).
+SeptoForce then explicitly approved the corrected run and focused package-only retries. The first corrected run passed **26/26 cases**, with zero failures, skips, or inconclusive cases, in **0.727598 seconds**. It executed 329146 assertions. No further test run was needed. Final report: [test-results.xml](test-results.xml).
 
 The pre-run and final post-run scene state snapshots match exactly after the passing corrected run: one loaded scene, the same active scene path, dirty flag true, three root objects, no Play Mode, and no compilation in progress. The original scene's on-disk file still matches its byte-for-byte backup.
 
@@ -68,6 +68,14 @@ Wrote a [standalone feature, usage, and performance guide](2026-10-23-package-gu
 
 ## Package rename
 
-Franko explicitly requested `com.septoforce.nslicing`. Renamed the embedded folder, manifest identifier, editor stylesheet path, README folder name, and saved guide paths. Unity resolved the new package ID and rewrote its lock entry to `file:com.septoforce.nslicing`; the old lock entry is gone.
+SeptoForce explicitly requested `com.septoforce.nslicing`. Renamed the embedded folder, manifest identifier, editor stylesheet path, README folder name, and saved guide paths. Unity resolved the new package ID and rewrote its lock entry to `file:com.septoforce.nslicing`; the old lock entry is gone.
 
 Normal Unity compilation passed after the rename. The editor stylesheet loads at the new path, both existing sample definitions retain valid source sprites, all 20 metadata file hashes match the originals, and the pre/post rename scene state snapshots match. No existing scene was saved. Runtime slicing logic, public C# namespaces, and assembly identities were unchanged; the 26-test and benchmark results above are the preceding validation run.
+
+## Namespace and assembly rename, 2026-12-07
+
+Version 0.2.0 uses SeptoForce as the package author and `SeptoForce.NSlicing` for runtime, Editor, and test namespaces and assemblies. Public types include Unity type migration metadata for their former identities. Source changes are limited to namespace/import replacements and migration attributes; runtime logic is unchanged.
+
+Static checks compared the renamed package and P26 files with byte-for-byte backups. All 23 package metadata files are unchanged, including renamed assembly-definition metadata. All 70 affected P26 files contain only the namespace/assembly replacement, preserving their 4688 script references. Package JSON and all three assembly definitions parse, assembly names match their filenames, and package/P26 assembly references use the new names. The former namespace remains only in migration attributes.
+
+No Unity Editor with Pipeline was connected during this rename. No compilation, asset-load verification, tests, Play Mode, or Hot Reload Recompile was run. The earlier test and performance results above predate this namespace change.

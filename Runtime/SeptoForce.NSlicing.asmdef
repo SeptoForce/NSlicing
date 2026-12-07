@@ -1,0 +1,6 @@
+{
+  "name": "SeptoForce.NSlicing",
+  "rootNamespace": "SeptoForce.NSlicing",
+  "references": ["UnityEngine.UI"],
+  "autoReferenced": true
+}

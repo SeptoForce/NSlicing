@@ -1,8 +1,10 @@
 using System;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace Franko.NSlicing.Editor
+namespace SeptoForce.NSlicing.Editor
 {
+    [MovedFrom(true, sourceNamespace: "Franko.NSlicing.Editor", sourceAssembly: "Franko.NSlicing.Editor")]
     public sealed class NSliceEditing
     {
         private readonly NSliceDefinition definition;

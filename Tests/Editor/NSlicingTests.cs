@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
-namespace Franko.NSlicing.Tests
+namespace SeptoForce.NSlicing.Tests
 {
     public sealed class NSlicingTests
     {

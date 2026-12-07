@@ -64,10 +64,14 @@ This version covers uGUI only. It does not provide SpriteRenderer slicing, custo
 
 Minimum declared Unity version: 6000.0. Development and validation target the project's Unity 6000.6.5f1. Earlier Unity 6 versions require separate compatibility validation.
 
+## Upgrading to 0.2.0
+
+Use `SeptoForce.NSlicing` in C# imports and runtime assembly references, and `SeptoForce.NSlicing.Editor` for Editor assembly references. Unity asset GUIDs are unchanged, and type migration metadata records the previous identities. Existing definitions and components retain their script references.
+
 ## API
 
 ```csharp
-using Franko.NSlicing;
+using SeptoForce.NSlicing;
 
 var horizontal = new SliceAxis(
     new SliceBand(0.15f, SliceMode.Fixed),

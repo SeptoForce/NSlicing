@@ -1,10 +1,12 @@
 using UnityEngine;
 using UnityEngine.Sprites;
 using UnityEngine.UI;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace Franko.NSlicing
+namespace SeptoForce.NSlicing
 {
     [AddComponentMenu("UI/N-Slice Image")]
+    [MovedFrom(true, sourceNamespace: "Franko.NSlicing", sourceAssembly: "Franko.NSlicing")]
     public sealed class NSliceImage : UnityEngine.UI.Image
     {
         [SerializeField] private NSliceDefinition definition;

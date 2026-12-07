@@ -1,0 +1,7 @@
+{
+  "name": "SeptoForce.NSlicing.Editor",
+  "rootNamespace": "SeptoForce.NSlicing.Editor",
+  "references": ["SeptoForce.NSlicing", "UnityEngine.UI"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

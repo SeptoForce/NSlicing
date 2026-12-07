@@ -1,11 +1,14 @@
 using System;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace Franko.NSlicing
+namespace SeptoForce.NSlicing
 {
+    [MovedFrom(true, sourceNamespace: "Franko.NSlicing", sourceAssembly: "Franko.NSlicing")]
     public enum SliceMode { Fixed, Stretch, Tile }
 
     [Serializable]
+    [MovedFrom(true, sourceNamespace: "Franko.NSlicing", sourceAssembly: "Franko.NSlicing")]
     public struct SliceBand
     {
         [SerializeField] private float end;
@@ -22,6 +25,7 @@ namespace Franko.NSlicing
     }
 
     [Serializable]
+    [MovedFrom(true, sourceNamespace: "Franko.NSlicing", sourceAssembly: "Franko.NSlicing")]
     public sealed class SliceAxis
     {
         [SerializeField] private SliceBand[] bands = { new SliceBand(1, SliceMode.Stretch) };
