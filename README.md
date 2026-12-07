@@ -91,9 +91,15 @@ This repository is a Unity Package Manager package. In Unity, open Package Manag
 
 For local development, keep this checkout beside P26 at `../NSlicing`. P26 links `Packages/com.septoforce.nslicing` to `../../NSlicing` with a relative directory symlink. Unity continues to see it as an embedded package; its manifest and lockfile do not need changes. Edit the package in this repository so every linked project uses the same source. Move both sibling folders together, or reinstall the package from its new location if the checkout moves.
 
-Once the repository is hosted, other projects can install it through Package Manager's Git URL option and pin a release tag. No remote repository has been configured.
+Install from Git with Package Manager's **Install package from Git URL** option:
 
-No publication or license selection has been made. Choose a license before distributing it publicly.
+```text
+https://github.com/SeptoForce/NSlicing.git#main
+```
+
+Develop in this checkout, then commit and push changes to `main`. P26 uses the linked local source immediately. Projects installed from Git keep their installed commit until explicitly updated. To fetch the latest `main`, install again using the same Git URL. Once release tags exist, replace `#main` with a tag to pin a release.
+
+The repository is hosted at [SeptoForce/NSlicing](https://github.com/SeptoForce/NSlicing). No license has been selected.
 
 ## Reference
 
